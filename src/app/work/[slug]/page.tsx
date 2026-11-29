@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ProjectVisual from "@/components/ProjectVisual";
+import SubpageHeader from "@/components/SubpageHeader";
 import SiteFooter from "@/components/sections/SiteFooter";
 import ExternalLink from "@/components/ui/ExternalLink";
-import LogoMark from "@/components/ui/LogoMark";
 import SocialIcon from "@/components/ui/SocialIcon";
 import Tape from "@/components/ui/Tape";
 import { FEATURED_PROJECTS, PROFILE, SITE_UPDATED } from "@/data/site-data";
+import { postsForProduct } from "@/lib/blog";
 import { projectGraph } from "@/lib/structured-data";
 
 // Only the featured projects exist; any other slug is a 404 rather than a render at request time.
@@ -47,25 +48,12 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   if (!project) notFound();
 
   const updated = new Date(SITE_UPDATED).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  const guides = postsForProduct(project.slug === "billzo" ? "billzo" : "quickqr");
 
   return (
     <>
       <JsonLd data={projectGraph(project)} />
-      <header id="top" className="border-b border-line bg-night/85">
-        <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between gap-6">
-          <Link href="/" aria-label={`${PROFILE.name}, home`} className="flex items-center gap-3">
-            <LogoMark className="h-7 w-auto" />
-            <span className="font-tag text-xl text-yellow">Aman</span>
-          </Link>
-          <Link
-            href="/#work"
-            className="inline-flex items-center gap-2 text-[0.8125rem] font-bold tracking-wide text-fog uppercase transition-colors hover:text-chalk"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            All work
-          </Link>
-        </nav>
-      </header>
+      <SubpageHeader backHref="/#work" backLabel="All work" />
 
       <main id="main" className="bg-shutter">
         <article className="container-page py-16 sm:py-24">
@@ -164,6 +152,26 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               </dl>
             </aside>
           </div>
+
+          {guides.length > 0 && (
+            <section aria-labelledby="guides-heading" className="mt-20">
+              <h2 id="guides-heading" className="font-sign text-3xl text-chalk">
+                Guides
+              </h2>
+              <ul className="mt-6 space-y-3">
+                {guides.map((post) => (
+                  <li key={post.slug}>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="font-bold text-fog underline decoration-line-strong underline-offset-4 transition-colors hover:text-yellow"
+                    >
+                      {post.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <nav aria-label="Other projects" className="mt-20 border-t border-line pt-10">
             <p className="label-sign text-fog-2">More from {PROFILE.name}</p>

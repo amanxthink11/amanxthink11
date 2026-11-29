@@ -1,4 +1,5 @@
 import { FAQ, FEATURED_PROJECTS, MILESTONES, PROFILE, SIDE_PROJECTS, SITE_URL, SOCIALS, TOOLKIT } from "@/data/site-data";
+import { getAllPosts } from "@/lib/blog";
 
 // Built once at build time from the same data as the page, so it never drifts from the site.
 export const dynamic = "force-static";
@@ -14,6 +15,10 @@ function buildLlmsTxt() {
     "## Products",
     "",
     ...FEATURED_PROJECTS.map((p) => `- [${p.name}](${SITE_URL}/work/${p.slug}): ${p.summary} Source: ${p.sourceUrl}`),
+    "",
+    "## Blog",
+    "",
+    ...getAllPosts().map((p) => `- [${p.title}](${p.url}): ${p.description}`),
     "",
     "## Career",
     "",

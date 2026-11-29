@@ -52,8 +52,8 @@ export const metadata: Metadata = {
   creator: PROFILE.name,
   alternates: {
     canonical: "/",
-    // Plain-text summary for AI assistants (served by app/llms.txt/route.ts).
-    types: { "text/plain": "/llms.txt" },
+    // Plain-text summary for AI assistants (app/llms.txt/route.ts) and the blog feed.
+    types: { "text/plain": "/llms.txt", "application/rss+xml": "/blog/rss.xml" },
   },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   // Icons come from app/icon.tsx and app/apple-icon.tsx, generated from the LogoMark paths.

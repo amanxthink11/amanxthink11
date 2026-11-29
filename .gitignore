@@ -37,6 +37,16 @@ yarn-error.log*
 # vercel
 .vercel
 
+# blog skill delivery artifacts (each post folder keeps only <slug>.md; the site makes its own share image)
+content/blog/*/hero.*
+content/blog/*/*.html
+content/blog/*/*.pdf
+content/blog/*/preview/
+content/blog/*/review.md
+content/blog/*/capabilities.json
+content/blog/*/preflight-report.json
+content/blog/*/hero-credit.txt
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

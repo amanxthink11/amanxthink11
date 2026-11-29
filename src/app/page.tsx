@@ -1,6 +1,7 @@
 import BackToTop from "@/components/BackToTop";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import About from "@/components/sections/About";
+import Blog from "@/components/sections/Blog";
 import JsonLd from "@/components/JsonLd";
 import Contact from "@/components/sections/Contact";
 import Faq from "@/components/sections/Faq";
@@ -31,6 +32,7 @@ export default function Home() {
         </div>
         <Skills />
         <Principles />
+        <Blog />
         <Faq />
         <Contact />
       </main>

@@ -70,7 +70,7 @@ export default function SiteNav() {
           <span className="font-tag text-xl text-yellow">Aman</span>
         </a>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
           {NAV_LINKS.map(({ id, label }) => (
             <li key={id}>
               <a href={`#${id}`} aria-current={activeId === id ? "true" : undefined} className={linkClass}>

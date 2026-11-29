@@ -165,5 +165,84 @@ export function projectGraph(p: FeaturedProject) {
   };
 }
 
+const BLOG_ID = `${SITE_URL}/blog#blog`;
+
+interface BlogPostData {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  lastUpdated?: string;
+  tags: string[];
+  url: string;
+  wordCount: number;
+}
+
+/** The blog index: a Blog that lists every post. */
+export function blogIndexGraph(posts: BlogPostData[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": BLOG_ID,
+    url: `${SITE_URL}/blog`,
+    name: `${PROFILE.name}'s blog`,
+    description: "Practical guides for Indian small businesses on UPI payments, QR codes, GST billing and Google reviews.",
+    inLanguage: "en-IN",
+    author: { "@id": IDS.person },
+    publisher: { "@id": IDS.person },
+    isPartOf: { "@id": IDS.website },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      "@id": `${p.url}#post`,
+      headline: p.title,
+      url: p.url,
+      datePublished: p.date,
+    })),
+  };
+}
+
+/** One post: the article, its author and a breadcrumb back to the blog. */
+export function blogPostGraph(p: BlogPostData) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${p.url}#post`,
+        headline: p.title,
+        description: p.description,
+        url: p.url,
+        mainEntityOfPage: p.url,
+        image: `${p.url}/opengraph-image`,
+        datePublished: p.date,
+        dateModified: p.lastUpdated ?? p.date,
+        inLanguage: "en-IN",
+        keywords: p.tags.join(", "),
+        wordCount: p.wordCount,
+        author: { "@id": IDS.person },
+        publisher: { "@id": IDS.person },
+        isPartOf: { "@id": BLOG_ID },
+      },
+      {
+        "@type": "Person",
+        "@id": IDS.person,
+        name: PROFILE.name,
+        url: SITE_URL,
+        jobTitle: "Founder & Software Engineer",
+        sameAs: SOCIALS.map((s) => s.url),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${p.url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: PROFILE.name, item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+          { "@type": "ListItem", position: 3, name: p.title, item: p.url },
+        ],
+      },
+    ],
+  };
+}
+
 /** Serialises JSON-LD safely for a <script> tag (no closing-tag injection). */
 export const toJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");

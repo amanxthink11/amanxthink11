@@ -71,6 +71,7 @@ export const NAV_LINKS = [
   { id: "work", label: "Work" },
   { id: "skills", label: "Skills" },
   { id: "principles", label: "Rules" },
+  { id: "blog", label: "Blog" },
   { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
 ];
