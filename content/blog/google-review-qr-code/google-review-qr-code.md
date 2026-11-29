@@ -68,7 +68,7 @@ Google's help page says review QR codes can only be generated in a computer brow
 Google's QR code works as it is. For a branded card or a counter stand, paste your review link into any QR code generator. Keep three things in mind.
 
 - **Keep the blank border.** Denso Wave, the company that invented the QR code, specifies a margin four modules wide on every side ([Denso Wave](https://www.qrcode.com/en/howto/code.html)). A module is one of the small squares in the code, so don't let a frame or logo cover that margin.
-- **Say what it does.** Print "Scan to review us on Google" next to the code. If your counter already has a UPI QR code for payments, label both clearly so customers scan the right one.
+- **Say what it does.** Print "Scan to review us on Google" next to the code. If your counter already has a [UPI QR code for payments](https://www.amanxthink11.com/blog/upi-qr-code-for-shop), label both clearly so customers scan the right one.
 - **Test before printing copies.** Scan the printed code with two different phones and check that it opens your review form.
 
 ## Step 3: Put it where customers already pause
@@ -78,7 +78,7 @@ Google suggests sharing your review link on receipts, in thank-you emails, at th
 | Where | When customers see it | Tip |
 |---|---|---|
 | Billing counter | While they pay | Place it at eye level, clearly separate from your UPI code |
-| Printed bill or receipt | Right after the purchase | Print a small code with one line of text |
+| Printed bill or receipt | Right after the purchase | Print a small code with one line of text below the [GST invoice details](https://www.amanxthink11.com/blog/gst-invoice-format) |
 | Delivery bag or box | When they unpack | Add it to a thank-you card |
 | WhatsApp message | After a delivery or appointment | Send the link itself, because a customer can't scan a code shown on their own screen |
 | Table card | While diners wait | Works well in cafes and restaurants |

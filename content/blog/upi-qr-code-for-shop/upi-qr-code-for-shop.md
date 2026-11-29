@@ -116,7 +116,7 @@ How you print and place the code matters as much as the code itself.
 - **Use dark on light.** A black or dark code on a white card gives phone cameras the strongest contrast.
 - **Check it from where customers stand.** Scan the printed code from that distance with an older phone before you laminate copies.
 - **Avoid glare.** A matte finish, or a stand angled away from the light, keeps reflections off the code.
-- **Label it.** Print your shop name and "Scan to pay with any UPI app" beside it, so customers know the code is yours.
+- **Label it.** Print your shop name and "Scan to pay with any UPI app" beside it, so customers know the code is yours. If you also display a review code, keep the two apart and label each one; the [guide to Google review QR codes](https://www.amanxthink11.com/blog/google-review-qr-code) covers that second code.
 
 ## Stay safe: three checks that stop UPI QR fraud
 
@@ -146,7 +146,7 @@ A static code doesn't. It stops working only if the UPI ID it points to stops wo
 
 ### What is the difference between a static and a dynamic UPI QR code?
 
-A static code carries only your payee details and works for every customer. A dynamic code is made for one bill: NPCI's specification makes the amount mandatory in dynamic mode, and billing software can print one on each invoice with the bill number as its reference.
+A static code carries only your payee details and works for every customer. A dynamic code is made for one bill: NPCI's specification makes the amount mandatory in dynamic mode, and billing software can print one on each invoice with the bill number as its reference. The invoice itself still needs [the fields a GST tax invoice must show](https://www.amanxthink11.com/blog/gst-invoice-format).
 
 ## How this guide was checked
 

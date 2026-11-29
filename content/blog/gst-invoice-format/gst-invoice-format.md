@@ -143,13 +143,13 @@ The number of HSN digits depends on your aggregate turnover in the previous fina
 | Up to ₹5 crore | 4, which may be left out on invoices to unregistered buyers |
 | More than ₹5 crore | 6 |
 
-Rule 46 lets CBIC change these digit rules by notification, so check for newer notifications before you set up a new billing system.
+There is one standing exception: for a list of specified chemicals, anyone supplying them must show the 8-digit HSN code on the tax invoice, whatever their turnover ([Notification 90/2020-Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-05/notfctn-90-central-tax-english-2020.pdf)). Rule 46 lets CBIC change these digit rules by notification, so check for newer notifications before you set up a new billing system.
 
 ## Sales under ₹200 and bills of supply
 
 Two situations don't need a regular, individual tax invoice.
 
-- **Small sales to unregistered buyers.** Section 31(3)(b) of the CGST Act lets you skip the tax invoice when a supply is worth less than ₹200, subject to conditions ([Section 31, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter7/section31_v1.00.html)). Rule 46 sets those conditions: the buyer is unregistered and doesn't ask for an invoice. You then issue one consolidated tax invoice for all such sales at the close of each day.
+- **Small sales to unregistered buyers.** Section 31(3)(b) of the CGST Act lets you skip the tax invoice when a supply is worth less than ₹200, subject to conditions ([Section 31, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter7/section31_v1.00.html)). Rule 46 sets those conditions: the buyer is unregistered and doesn't ask for an invoice. You then issue one consolidated tax invoice for all such sales at the close of each day. If you take these payments by UPI at the counter, the guide to [making a UPI QR code for your shop](https://www.amanxthink11.com/blog/upi-qr-code-for-shop) covers the payment side.
 - **Exempt supplies and the composition scheme.** If you supply exempt goods or services, or pay tax under the composition scheme in section 10, you issue a bill of supply instead of a tax invoice for those supplies (section 31(3)(c)). It carries no tax rate or tax amount, because you don't charge GST to the buyer on it. Rule 49 lists what it must show ([Rule 49, CBIC](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule49_v1.00.html)):
     - your name, address and GSTIN
     - a serial number under the same 16-character rule, and the date
