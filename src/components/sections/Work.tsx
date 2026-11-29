@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ProjectVisual from "@/components/ProjectVisual";
 import ExternalLink from "@/components/ui/ExternalLink";
 import Section from "@/components/ui/Section";
@@ -30,7 +31,11 @@ function Polaroid({ project, index }: { project: FeaturedProject; index: number 
       </div>
       <div className="px-2 pt-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-sign text-3xl leading-none">{project.name}</h3>
+          <h3 className="font-sign text-3xl leading-none">
+            <Link href={`/work/${project.slug}`} className="transition-colors hover:text-red">
+              {project.name}
+            </Link>
+          </h3>
           <p className="label-sign text-red">{project.status}</p>
         </div>
         <p className="mt-2 font-bold">{project.tagline}</p>
@@ -43,10 +48,19 @@ function Polaroid({ project, index }: { project: FeaturedProject; index: number 
         </ul>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="label-sign text-[0.625rem] text-paper-meta">{project.proof}</p>
-          <ExternalLink href={project.sourceUrl} className="gap-1.5 font-sign text-xs transition-colors hover:text-red">
-            <SocialIcon name="github" className="size-3.5" />
-            Source
-          </ExternalLink>
+          <div className="flex items-center gap-4">
+            <Link
+              href={`/work/${project.slug}`}
+              className="inline-flex items-center gap-1 font-sign text-xs transition-colors hover:text-red"
+            >
+              About {project.name}
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+            <ExternalLink href={project.sourceUrl} className="gap-1.5 font-sign text-xs transition-colors hover:text-red">
+              <SocialIcon name="github" className="size-3.5" />
+              Source
+            </ExternalLink>
+          </div>
         </div>
       </div>
     </article>

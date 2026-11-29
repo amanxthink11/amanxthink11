@@ -1,7 +1,9 @@
 import BackToTop from "@/components/BackToTop";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import About from "@/components/sections/About";
+import JsonLd from "@/components/JsonLd";
 import Contact from "@/components/sections/Contact";
+import Faq from "@/components/sections/Faq";
 import Hero from "@/components/sections/Hero";
 import Journey from "@/components/sections/Journey";
 import Principles from "@/components/sections/Principles";
@@ -11,10 +13,12 @@ import Skills from "@/components/sections/Skills";
 import Work from "@/components/sections/Work";
 import TapeMarquee from "@/components/ui/TapeMarquee";
 import { TOOLKIT } from "@/data/site-data";
+import { homeGraph } from "@/lib/structured-data";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeGraph()} />
       <SiteNav />
       <main id="main">
         <Hero />
@@ -27,6 +31,7 @@ export default function Home() {
         </div>
         <Skills />
         <Principles />
+        <Faq />
         <Contact />
       </main>
       <SiteFooter />

@@ -25,7 +25,7 @@ export default function SiteFooter() {
           <ul className="mt-4 space-y-2 text-sm font-bold">
             {NAV_LINKS.map(({ id, label }) => (
               <li key={id}>
-                <a href={`#${id}`} className="text-fog transition-colors hover:text-chalk">
+                <a href={`/#${id}`} className="text-fog transition-colors hover:text-chalk">
                   {label}
                 </a>
               </li>

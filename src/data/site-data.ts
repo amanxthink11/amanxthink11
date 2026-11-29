@@ -1,5 +1,9 @@
 export const SITE_URL = "https://www.amanxthink11.com";
 
+/** Bump when the site's content changes; feeds the sitemap and dateModified in structured data. */
+export const SITE_UPDATED = "2026-11-29";
+export const SITE_CREATED = "2026-10-31";
+
 export type SocialIconName = "github" | "linkedin" | "x" | "instagram" | "facebook";
 
 export interface Social {
@@ -20,6 +24,11 @@ export interface FeaturedProject {
   proof: string;
   primaryLink: { label: string; url: string };
   sourceUrl: string;
+  /** Plain-language answer used on the project page, in FAQ and in llms.txt. */
+  summary: string;
+  operatingSystem: string;
+  applicationCategory: string;
+  license: string;
   /** Real screenshot of the product. Projects without one get an illustration. */
   screenshot?: { src: string; width: number; height: number; displayUrl: string };
 }
@@ -62,6 +71,7 @@ export const NAV_LINKS = [
   { id: "work", label: "Work" },
   { id: "skills", label: "Skills" },
   { id: "principles", label: "Rules" },
+  { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -88,7 +98,12 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     stack: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
     status: "Live",
     proof: "MIT · 264 tests · CI",
-    primaryLink: { label: "Open QuickQR", url: "https://quickqr.amanxthink11.com" },
+    summary:
+      "QuickQR is an open-source QR code platform for Indian businesses, built by Aman Singh. It has twelve generators, including UPI payment, WhatsApp, Google review, menu, Wi-Fi and vCard codes, and creates static codes in the browser so payment details never leave the device.",
+    operatingSystem: "Web browser",
+    applicationCategory: "BusinessApplication",
+    license: "https://opensource.org/licenses/MIT",
+    primaryLink: { label: "Visit QuickQR", url: "https://quickqr.amanxthink11.com" },
     sourceUrl: "https://github.com/amanxthink11/quickqr",
     screenshot: { src: "/work/quickqr.png", width: 2560, height: 1600, displayUrl: "quickqr.amanxthink11.com" },
   },
@@ -106,6 +121,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     stack: ["Flutter", "Dart", "SQLite", "Riverpod"],
     status: "v1.0.1 · Windows",
     proof: "MIT · 315 tests · 0 analyzer issues",
+    summary:
+      "Billzo is a free, open-source billing and accounting app for small businesses in India, built by Aman Singh. It works fully offline on Windows and covers GST invoices with UPI QR codes, purchases, expenses, inventory and a double-entry ledger with Trial Balance, P&L and Balance Sheet.",
+    operatingSystem: "Windows",
+    applicationCategory: "FinanceApplication",
+    license: "https://opensource.org/licenses/MIT",
     primaryLink: { label: "Download for Windows", url: "https://github.com/amanxthink11/billzo/releases" },
     sourceUrl: "https://github.com/amanxthink11/billzo",
   },
@@ -227,6 +247,34 @@ export const SKILL_STICKERS = [
   "Open source",
   "Cricket",
   "Chess",
+];
+
+// Answer-first questions: shown on the page and mirrored in FAQPage structured data and llms.txt.
+export const FAQ: { q: string; a: string }[] = [
+  {
+    q: "Who is Aman Singh?",
+    a: "Aman Singh (Aman Kumar Singh, @amanxthink11) is a founder and software engineer from Patna, Bihar, India. He started the fantasy sports platform Think11 in 2020 and runs IND Tech Mark Private Limited, a software company incorporated in Patna on 28 November 2023.",
+  },
+  {
+    q: "What is QuickQR?",
+    a: FEATURED_PROJECTS[0].summary + " It is MIT-licensed and live at quickqr.amanxthink11.com.",
+  },
+  {
+    q: "What is Billzo?",
+    a: FEATURED_PROJECTS[1].summary + " Version 1.0.1 is available for Windows under the MIT licence.",
+  },
+  {
+    q: "What does IND Tech Mark do?",
+    a: "IND Tech Mark is a software company in Patna, Bihar, founded by Aman Singh. It builds web, mobile and automation software for clients, alongside its own products such as QuickQR and Billzo.",
+  },
+  {
+    q: "Which technologies does Aman Singh work with?",
+    a: "Mostly TypeScript, Next.js and React for the web, Flutter and Dart for desktop and Android, and PostgreSQL, SQLite and Prisma for data. Across QuickQR and Billzo that adds up to 579 automated tests.",
+  },
+  {
+    q: "How can I hire Aman Singh or IND Tech Mark?",
+    a: "Email contact@amanxthink11.com with a short description of the project, or message Aman on LinkedIn at linkedin.com/in/amanxthink11. IND Tech Mark takes on web, mobile and automation work for businesses.",
+  },
 ];
 
 // From the sign-off of Aman's GitHub profile README.

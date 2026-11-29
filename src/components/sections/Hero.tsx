@@ -144,7 +144,7 @@ export default function Hero() {
                 {PROFILE.name}
               </figcaption>
               <span className={`${sticker} -left-5 bottom-24 -rotate-6 bg-pink`}>Built in Patna</span>
-              <span className={`${sticker} -top-5 -right-3 rotate-3 rounded-full bg-cyan`}>Open source</span>
+              <span className={`${sticker} -top-5 -right-3 rotate-3 rounded-full bg-cyan`}>MIT licensed</span>
               <span className={`${sticker} top-1/3 -right-6 rotate-12 bg-lamp`}>{TOOLKIT[3]}</span>
             </figure>
           </div>

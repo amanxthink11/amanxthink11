@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Bungee, Geist_Mono, Permanent_Marker } from "next/font/google";
-import JsonLd from "@/components/JsonLd";
 import { PROFILE, SITE_URL } from "@/data/site-data";
 import "./globals.css";
 
@@ -34,8 +33,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title,
+  title: { default: title, template: `%s · ${PROFILE.name}` },
   description: PROFILE.description,
+  applicationName: PROFILE.name,
+  category: "technology",
   keywords: [
     "Aman Singh",
     "Aman Kumar Singh",
@@ -49,7 +50,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    // Plain-text summary for AI assistants (served by app/llms.txt/route.ts).
+    types: { "text/plain": "/llms.txt" },
+  },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   // Icons come from app/icon.tsx and app/apple-icon.tsx, generated from the LogoMark paths.
   openGraph: {
     title,
@@ -75,7 +81,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${archivo.variable} ${bungee.variable} ${permanentMarker.variable} ${geistMono.variable}`}
     >
       <body>
-        <JsonLd />
         {children}
       </body>
     </html>
