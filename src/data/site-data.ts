@@ -1,10 +1,12 @@
 export const SITE_URL = "https://www.amanxthink11.com";
+/** Google Analytics measurement ID (public, it appears in the page). */
+export const GA_ID = "G-8W6J7SDBQ9";
 
 /** Bump when the site's content changes; feeds the sitemap and dateModified in structured data. */
 export const SITE_UPDATED = "2026-12-23";
 export const SITE_CREATED = "2026-10-31";
 
-export type SocialIconName = "github" | "linkedin" | "x" | "instagram" | "facebook";
+export type SocialIconName = "github" | "linkedin" | "x" | "instagram" | "facebook" | "youtube" | "threads" | "link";
 
 export interface Social {
   label: string;
@@ -42,7 +44,7 @@ export interface SideProject {
   name: string;
   kind: string;
   description: string;
-  /** Live store page or site. Only live products are listed. */
+  /** Live store page or site, or the product's own /work page. Only live products are listed. */
   url: string;
   /** Install band shown on Google Play. */
   installs?: string;
@@ -84,12 +86,21 @@ export const NAV_LINKS = [
   { id: "contact", label: "Contact" },
 ];
 
+/** Aman's own profiles; these also feed `sameAs` in structured data. */
 export const SOCIALS: Social[] = [
+  { label: "YouTube", handle: "@AmanxThink11", url: "https://www.youtube.com/@AmanxThink11", icon: "youtube" },
   { label: "GitHub", handle: "amanxthink11", url: "https://github.com/amanxthink11", icon: "github" },
   { label: "LinkedIn", handle: "in/amanxthink11", url: "https://www.linkedin.com/in/amanxthink11", icon: "linkedin" },
   { label: "X", handle: "@amanxthink11", url: "https://x.com/amanxthink11", icon: "x" },
   { label: "Instagram", handle: "@amanxthink11", url: "https://www.instagram.com/amanxthink11", icon: "instagram" },
-  { label: "Facebook", handle: "amanxthink11", url: "https://www.facebook.com/amanxthink11", icon: "facebook" },
+  { label: "Threads", handle: "@amanxthink11", url: "https://www.threads.net/@amanxthink11", icon: "threads" },
+  { label: "Facebook", handle: "amanxthink11official", url: "https://www.facebook.com/amanxthink11official", icon: "facebook" },
+];
+
+/** Links in the contact section and the footer: the profiles, then the bio page. */
+export const CONTACT_LINKS: Social[] = [
+  ...SOCIALS,
+  { label: "Bio page", handle: "bio.amanxthink11.com", url: "https://bio.amanxthink11.com", icon: "link" },
 ];
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
@@ -188,11 +199,23 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
 ];
 
-// The home page's Work section. The other featured projects keep their own /work pages, which the blog links to.
+// The home page's Work section. QuickQR and Billzo have small cards under "Also live" and keep their own /work pages.
 export const HOME_PROJECTS = FEATURED_PROJECTS.filter((p) => ["reply-monk", "ind-billbook"].includes(p.slug));
 
 // Live products only: check the link before adding one. Install bands read from Google Play on 23 December 2026.
 export const SIDE_PROJECTS: SideProject[] = [
+  {
+    name: "QuickQR",
+    kind: "Web app · Open source",
+    description: "QR codes for UPI payments, WhatsApp chats, Google reviews and menus, ready to print.",
+    url: "https://quickqr.amanxthink11.com",
+  },
+  {
+    name: "Billzo",
+    kind: "Windows · Open source",
+    description: "Offline billing and accounting for small businesses, with GST invoices.",
+    url: "/work/billzo",
+  },
   {
     name: "Publicity Poster",
     kind: "Android & web",
@@ -334,7 +357,8 @@ export const STATS: { value: number; from?: number; label: string; color: Neon }
   { value: 2020, from: 2000, label: "First company founded", color: "red" },
   { value: 3, label: "Open-source products", color: "lamp" },
   { value: TEST_COUNT, label: "Tests in QuickQR & Billzo", color: "green" },
-  { value: 8, label: "Android apps on Google Play", color: "cyan" },
+  // Every Google Play app listed on this page except Utsav Poster, which is a client build.
+  { value: 8, label: "Own Android apps on Google Play", color: "cyan" },
 ];
 
 // Words on the caution-tape marquee under the hero.

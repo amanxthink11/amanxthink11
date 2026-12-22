@@ -104,10 +104,17 @@ export default function Work() {
             </p>
             <p className="mt-2 font-sign text-xl leading-tight">
               {/* The stretched ::after makes the whole note clickable. */}
-              <a href={project.url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
-                {project.name}
-                <ArrowUpRight className="ml-1 inline size-4" aria-hidden="true" />
-              </a>
+              {project.url.startsWith("/") ? (
+                <Link href={project.url} className="after:absolute after:inset-0">
+                  {project.name}
+                  <ArrowRight className="ml-1 inline size-4" aria-hidden="true" />
+                </Link>
+              ) : (
+                <a href={project.url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+                  {project.name}
+                  <ArrowUpRight className="ml-1 inline size-4" aria-hidden="true" />
+                </a>
+              )}
             </p>
             <p className="mt-2 text-sm leading-relaxed">{project.description}</p>
           </li>

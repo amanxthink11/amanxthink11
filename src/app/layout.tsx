@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Bungee, Geist_Mono, Permanent_Marker } from "next/font/google";
-import { PROFILE, SITE_URL } from "@/data/site-data";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { GA_ID, PROFILE, SITE_URL } from "@/data/site-data";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -82,6 +83,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body>
         {children}
+        {/* Only the live site is counted, not local or preview builds. */}
+        {process.env.VERCEL_ENV === "production" && <GoogleAnalytics id={GA_ID} />}
       </body>
     </html>
   );

@@ -5,7 +5,7 @@ import Signature from "@/components/Signature";
 import SocialIcon from "@/components/ui/SocialIcon";
 import Tape from "@/components/ui/Tape";
 import TapeMarquee from "@/components/ui/TapeMarquee";
-import { PROFILE, SOCIALS, STATS, TAPE_WORDS, TEST_COUNT, TOOLKIT, type Neon } from "@/data/site-data";
+import { PROFILE, SIDE_PROJECTS, SOCIALS, STATS, TAPE_WORDS, TOOLKIT, type Neon } from "@/data/site-data";
 
 const NEON_TEXT: Record<Neon, string> = {
   red: "text-red",
@@ -18,7 +18,7 @@ const NEON_TEXT: Record<Neon, string> = {
 
 const sticker = "absolute z-20 rounded-md border-2 border-tray px-3 py-1.5 label-sign text-tray shadow-sticker";
 const button =
-  "flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tray px-5 py-4 font-sign text-[0.95rem] text-tray shadow-sticker transition-transform sm:inline-flex sm:w-auto";
+  "flex w-full items-center justify-center gap-2 rounded-lg border-2 border-tray px-5 py-4 font-sign text-[clamp(0.8rem,4vw,0.95rem)] text-tray shadow-sticker transition-transform sm:inline-flex sm:w-auto";
 
 /** A cricket ball with its seam, peeking in from the edge. Decorative. */
 function CricketBall({ className = "" }: { className?: string }) {
@@ -46,6 +46,9 @@ function CricketBall({ className = "" }: { className?: string }) {
 
 export default function Hero() {
   const github = SOCIALS.find((s) => s.icon === "github")!;
+  const youtube = SOCIALS.find((s) => s.icon === "youtube")!;
+  // Publicity Poster's install band on Google Play.
+  const installs = SIDE_PROJECTS.find((p) => p.name === "Publicity Poster")!.installs;
 
   return (
     <section id="top" className="relative">
@@ -98,7 +101,7 @@ export default function Hero() {
                 {/* Thick, marker-weight strokes so the name reads as bold as a signed tag. */}
                 <Signature thickness={5} duration={3} className="h-full w-auto max-w-full text-tray" />
               </div>
-              <span className={`${sticker} -top-4 -right-4 rotate-6 bg-yellow`}>{TEST_COUNT} tests</span>
+              <span className={`${sticker} -top-4 -right-4 rotate-6 bg-yellow`}>{installs} installs</span>
             </div>
 
             {/* The name in plain type: the signature is art, so the name has to read without it. */}
@@ -123,10 +126,19 @@ export default function Hero() {
                 {PROFILE.email}
               </a>
               <a
+                href={youtube.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${button} bg-red hover:rotate-2`}
+              >
+                <SocialIcon name="youtube" className="size-4" />
+                YouTube
+              </a>
+              <a
                 href={github.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${button} bg-green hover:rotate-2`}
+                className={`${button} bg-green hover:-rotate-2`}
               >
                 <SocialIcon name="github" className="size-4" />
                 GitHub
@@ -151,8 +163,8 @@ export default function Hero() {
                 {PROFILE.name}
               </figcaption>
               <span className={`${sticker} -left-5 bottom-24 -rotate-6 bg-pink`}>Built in Patna</span>
-              <span className={`${sticker} -top-5 -right-3 rotate-3 rounded-full bg-cyan`}>MIT licensed</span>
-              <span className={`${sticker} top-1/3 -right-6 rotate-12 bg-lamp`}>{TOOLKIT[3]}</span>
+              <span className={`${sticker} -top-5 right-0 rotate-3 sm:-right-3 rounded-full bg-cyan`}>MIT licensed</span>
+              <span className={`${sticker} top-1/3 -right-1 rotate-12 sm:-right-6 bg-lamp`}>{TOOLKIT[3]}</span>
             </figure>
           </div>
         </div>

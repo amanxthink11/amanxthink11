@@ -1,6 +1,7 @@
 import BackToTop from "@/components/BackToTop";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import About from "@/components/sections/About";
+import AiVideos from "@/components/sections/AiVideos";
 import Blog from "@/components/sections/Blog";
 import JsonLd from "@/components/JsonLd";
 import Contact from "@/components/sections/Contact";
@@ -26,7 +27,8 @@ export default function Home() {
         <About />
         <Journey />
         <Work />
-        {/* Paper tape bridging the Work and Skills panels. */}
+        <AiVideos />
+        {/* Paper tape across the top edge of the Skills panel. */}
         <div className="relative z-10 -my-10">
           <TapeMarquee words={TOOLKIT} variant="paper" />
         </div>

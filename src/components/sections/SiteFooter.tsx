@@ -2,7 +2,7 @@ import { ArrowUp } from "lucide-react";
 import LocalClock from "@/components/LocalClock";
 import ExternalLink from "@/components/ui/ExternalLink";
 import LogoMark from "@/components/ui/LogoMark";
-import { MOTTO, NAV_LINKS, PROFILE, SOCIALS } from "@/data/site-data";
+import { CONTACT_LINKS, MOTTO, NAV_LINKS, PROFILE } from "@/data/site-data";
 
 export default function SiteFooter() {
   return (
@@ -41,7 +41,7 @@ export default function SiteFooter() {
                 {PROFILE.email}
               </a>
             </li>
-            {SOCIALS.map((s) => (
+            {CONTACT_LINKS.map((s) => (
               <li key={s.label}>
                 <ExternalLink href={s.url} showArrow={false} className="text-fog transition-colors hover:text-chalk">
                   {s.label}

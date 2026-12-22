@@ -3,7 +3,7 @@ import CopyEmailButton from "@/components/CopyEmailButton";
 import ExternalLink from "@/components/ui/ExternalLink";
 import SocialIcon from "@/components/ui/SocialIcon";
 import Tape from "@/components/ui/Tape";
-import { PROFILE, SOCIALS } from "@/data/site-data";
+import { CONTACT_LINKS, PROFILE } from "@/data/site-data";
 
 export default function Contact() {
   return (
@@ -22,17 +22,20 @@ export default function Contact() {
             built properly? <strong className="text-chalk">Let&apos;s talk.</strong>
           </p>
           {/* Sign font with flagged 1s, so "amanxthink11" can't be misread as "amanxthinkll". */}
-          <a
-            href={`mailto:${PROFILE.email}`}
-            className="mt-8 block font-sign text-[clamp(1.25rem,3.6vw,2.5rem)] break-all text-yellow transition-colors hover:text-chalk"
-          >
-            {PROFILE.email}
-          </a>
+          {/* Sized from this column's width, so the address always fits on one line. */}
+          <div className="@container mt-8">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="font-sign text-[min(5.7cqw,2.5rem)] whitespace-nowrap text-yellow transition-colors hover:text-chalk"
+            >
+              {PROFILE.email}
+            </a>
+          </div>
           <div className="mt-8 flex flex-wrap gap-4">
             <CopyEmailButton email={PROFILE.email} />
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-fog">
-            {SOCIALS.map((s) => (
+            {CONTACT_LINKS.map((s) => (
               <li key={s.label}>
                 <ExternalLink href={s.url} showArrow={false} className="gap-2 transition-colors hover:text-yellow">
                   <SocialIcon name={s.icon} className="size-4" />

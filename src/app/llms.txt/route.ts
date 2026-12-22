@@ -1,4 +1,4 @@
-import { FAQ, FEATURED_PROJECTS, MILESTONES, PROFILE, SIDE_PROJECTS, SITE_URL, SOCIALS, TOOLKIT } from "@/data/site-data";
+import { CONTACT_LINKS, FAQ, FEATURED_PROJECTS, MILESTONES, PROFILE, SIDE_PROJECTS, SITE_URL, TOOLKIT } from "@/data/site-data";
 import { getAllPosts } from "@/lib/blog";
 
 // Built once at build time from the same data as the page, so it never drifts from the site.
@@ -30,12 +30,13 @@ function buildLlmsTxt() {
     "## Profiles",
     "",
     `- [Portfolio](${SITE_URL})`,
-    ...SOCIALS.map((s) => `- [${s.label}](${s.url})`),
+    ...CONTACT_LINKS.map((s) => `- [${s.label}](${s.url})`),
     "",
     "## Optional",
     "",
     `- Toolkit: ${TOOLKIT.join(", ")}`,
-    ...SIDE_PROJECTS.map((p) => `- ${p.name} (${p.kind}): ${p.description}${p.url ? ` ${p.url}` : ""}`),
+    // QuickQR and Billzo are already under Products.
+    ...SIDE_PROJECTS.filter((s) => !FEATURED_PROJECTS.some((p) => p.name === s.name)).map((p) => `- ${p.name} (${p.kind}): ${p.description}${p.url ? ` ${p.url}` : ""}`),
     "",
   ];
   return lines.join("\n");
