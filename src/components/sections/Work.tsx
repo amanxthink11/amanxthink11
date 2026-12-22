@@ -5,9 +5,9 @@ import ExternalLink from "@/components/ui/ExternalLink";
 import Section from "@/components/ui/Section";
 import SocialIcon from "@/components/ui/SocialIcon";
 import Tape from "@/components/ui/Tape";
-import { FEATURED_PROJECTS, SIDE_PROJECTS, SOCIALS, type FeaturedProject } from "@/data/site-data";
+import { HOME_PROJECTS, SIDE_PROJECTS, SOCIALS, type FeaturedProject } from "@/data/site-data";
 
-const FRAME = ["border-green", "border-yellow"];
+const FRAME = ["border-green", "border-cyan", "border-yellow", "border-pink"];
 const NOTE = ["bg-yellow", "bg-cyan", "bg-pink", "bg-green", "bg-lamp", "bg-paper"];
 const TILT = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "rotate-1", "-rotate-2"];
 
@@ -56,10 +56,12 @@ function Polaroid({ project, index }: { project: FeaturedProject; index: number 
               About {project.name}
               <ArrowRight className="size-3.5" aria-hidden="true" />
             </Link>
-            <ExternalLink href={project.sourceUrl} className="gap-1.5 font-sign text-xs transition-colors hover:text-red">
-              <SocialIcon name="github" className="size-3.5" />
-              Source
-            </ExternalLink>
+            {project.sourceUrl && (
+              <ExternalLink href={project.sourceUrl} className="gap-1.5 font-sign text-xs transition-colors hover:text-red">
+                <SocialIcon name="github" className="size-3.5" />
+                Source
+              </ExternalLink>
+            )}
           </div>
         </div>
       </div>
@@ -77,18 +79,18 @@ export default function Work() {
       className="mx-2 rounded-3xl bg-brick sm:mx-4"
       intro={
         <p className="rounded-xl bg-night/70 p-4 backdrop-blur-sm">
-          Two open-source products I&apos;m building now, plus the apps and experiments that came before them.{" "}
+          Reply Monk and IND BillBook are my main focus. Below them are more products you can open right now.{" "}
           <strong className="text-chalk">Built for real shops, not slide decks.</strong>
         </p>
       }
     >
       <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-12">
-        {FEATURED_PROJECTS.map((project, i) => (
+        {HOME_PROJECTS.map((project, i) => (
           <Polaroid key={project.slug} project={project} index={i} />
         ))}
       </div>
 
-      <h3 data-reveal className="mt-24 font-sign text-3xl text-chalk">Also shipped</h3>
+      <h3 data-reveal className="mt-24 font-sign text-3xl text-chalk">Also live</h3>
       <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {SIDE_PROJECTS.map((project, i) => (
           <li
@@ -96,17 +98,16 @@ export default function Work() {
             data-reveal
             className={`relative p-5 text-tray shadow-paper transition-transform hover:rotate-0 ${NOTE[i % NOTE.length]} ${TILT[i % TILT.length]}`}
           >
-            <p className="label-sign text-[0.625rem] opacity-70">{project.kind}</p>
+            <p className="label-sign text-[0.625rem]">
+              {project.kind}
+              {project.installs && ` · ${project.installs} installs`}
+            </p>
             <p className="mt-2 font-sign text-xl leading-tight">
-              {project.url ? (
-                // The stretched ::after makes the whole note clickable.
-                <a href={project.url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
-                  {project.name}
-                  <ArrowUpRight className="ml-1 inline size-4" aria-hidden="true" />
-                </a>
-              ) : (
-                project.name
-              )}
+              {/* The stretched ::after makes the whole note clickable. */}
+              <a href={project.url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+                {project.name}
+                <ArrowUpRight className="ml-1 inline size-4" aria-hidden="true" />
+              </a>
             </p>
             <p className="mt-2 text-sm leading-relaxed">{project.description}</p>
           </li>

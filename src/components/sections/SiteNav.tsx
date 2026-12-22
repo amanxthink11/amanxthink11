@@ -110,7 +110,8 @@ export default function SiteNav() {
                   href={`#${id}`}
                   onClick={() => setOpen(false)}
                   aria-current={activeId === id ? "true" : undefined}
-                  className="block py-2 font-sign text-2xl text-fog transition-colors hover:text-yellow aria-[current]:text-yellow"
+                  // One step smaller on the narrowest phones, where "Principles" would run into the next column.
+                  className="block py-2 font-sign text-xl text-fog transition-colors min-[360px]:text-2xl hover:text-yellow aria-[current]:text-yellow"
                 >
                   {label}
                 </a>

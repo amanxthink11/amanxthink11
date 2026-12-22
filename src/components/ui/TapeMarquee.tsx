@@ -23,7 +23,7 @@ export default function TapeMarquee({ words, variant = "caution" }: { words: str
     <div className="relative z-10 overflow-hidden py-6">
       <div className={`-mx-[5%] ${style.tilt} border-y-2 border-tray ${style.tape} py-3 shadow-sticker`}>
         {/* Two identical runs scroll by half their width, so the loop is seamless. */}
-        <div className={`flex w-max ${style.speed}`}>
+        <div className={`flex w-max hover:[animation-play-state:paused] ${style.speed}`}>
           {run(false)}
           {run(true)}
         </div>

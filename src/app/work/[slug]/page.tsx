@@ -20,6 +20,9 @@ export function generateStaticParams() {
   return FEATURED_PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
+// Which product's guides suit each project page: the GST guide helps IND BillBook users as much as Billzo's.
+const GUIDES_FROM: Record<string, "quickqr" | "billzo"> = { quickqr: "quickqr", billzo: "billzo", "ind-billbook": "billzo" };
+
 const findProject = (slug: string) => FEATURED_PROJECTS.find((p) => p.slug === slug);
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
@@ -48,7 +51,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   if (!project) notFound();
 
   const updated = new Date(SITE_UPDATED).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-  const guides = postsForProduct(project.slug === "billzo" ? "billzo" : "quickqr");
+  const guides = GUIDES_FROM[project.slug] ? postsForProduct(GUIDES_FROM[project.slug]) : [];
 
   return (
     <>
@@ -95,13 +98,15 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 >
                   {project.primaryLink.label}
                 </ExternalLink>
-                <ExternalLink
-                  href={project.sourceUrl}
-                  className="justify-center gap-2 rounded-lg border-2 border-tray bg-green px-5 py-3.5 font-sign text-sm text-tray shadow-sticker transition-transform hover:rotate-2"
-                >
-                  <SocialIcon name="github" className="size-4" />
-                  Source on GitHub
-                </ExternalLink>
+                {(project.sourceUrl ?? project.websiteUrl) && (
+                  <ExternalLink
+                    href={project.sourceUrl ?? project.websiteUrl}
+                    className="justify-center gap-2 rounded-lg border-2 border-tray bg-green px-5 py-3.5 font-sign text-sm text-tray shadow-sticker transition-transform hover:rotate-2"
+                  >
+                    {project.sourceUrl && <SocialIcon name="github" className="size-4" />}
+                    {project.sourceUrl ? "Source on GitHub" : "Visit the website"}
+                  </ExternalLink>
+                )}
               </div>
             </div>
 
@@ -135,13 +140,13 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                   <Link href="/" className="underline decoration-2 underline-offset-2 hover:text-red">
                     {PROFILE.name}
                   </Link>
-                  , founder of IND Tech Mark
+                  , co-founder of IND Tech Mark
                 </dd>
                 <dt className="font-bold">Platform</dt>
                 <dd>{project.operatingSystem}</dd>
-                <dt className="font-bold">Licence</dt>
-                <dd>MIT (free and open source)</dd>
-                <dt className="font-bold">Quality</dt>
+                <dt className="font-bold">Price</dt>
+                <dd>{project.price}</dd>
+                <dt className="font-bold">At a glance</dt>
                 <dd>{project.proof}</dd>
                 <dt className="font-bold">Stack</dt>
                 <dd>{project.stack.join(", ")}</dd>

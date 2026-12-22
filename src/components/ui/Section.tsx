@@ -22,7 +22,12 @@ export default function Section({ id, title, intro, className = "", children }: 
           >
             {title}
           </span>
-          <h2 id={headingId} className="relative font-sign text-[clamp(2.75rem,7vw,5rem)] leading-[0.95] lg:col-span-6">
+          {/* On lg the title shares its row with the intro, so it grows a little slower there: a one-word
+              title such as "Principles" can't wrap and would otherwise run into the intro. */}
+          <h2
+            id={headingId}
+            className="relative font-sign text-[clamp(2.75rem,7vw,5rem)] leading-[0.95] lg:col-span-6 lg:text-[clamp(2.75rem,6.25vw,5rem)]"
+          >
             {title}
           </h2>
           {intro && <div className="relative max-w-xl leading-relaxed text-fog lg:col-span-6">{intro}</div>}

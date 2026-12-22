@@ -13,7 +13,9 @@ const jitter = (i: number) => ({ x: ((i * 53) % 61) - 30, y: ((i * 29) % 31) - 1
 
 /**
  * A collage of stickers. Each sits in its own grid cell (so the board fits any width), nudged off
- * centre and tilted so they overlap like a sticker wall; any sticker can be dragged anywhere.
+ * centre and tilted so they overlap like a sticker wall; any sticker can be dragged anywhere with a mouse.
+ * On touch, an up/down swipe scrolls the page (pan-y) and a sideways one starts the drag, so the board
+ * never traps the scroll.
  */
 export default function SkillBoard({ skills }: { skills: string[] }) {
   const [offsets, setOffsets] = useState<Record<number, Offset>>({});
@@ -71,7 +73,7 @@ export default function SkillBoard({ skills }: { skills: string[] }) {
                 transform: `translate(${nudge.x + moved.x}px, ${nudge.y + moved.y}px) rotate(${TILTS[i % TILTS.length]}deg)`,
                 zIndex: z,
               }}
-              className={`relative cursor-grab touch-none border-2 border-tray text-center leading-tight text-tray shadow-sticker select-none active:cursor-grabbing ${
+              className={`relative cursor-grab touch-pan-y border-2 border-tray text-center leading-tight text-tray shadow-sticker select-none active:cursor-grabbing ${
                 COLORS[i % COLORS.length]
               } ${i % 2 ? "justify-self-end" : "justify-self-start"} lg:justify-self-center ${
                 round

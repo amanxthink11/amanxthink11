@@ -5,7 +5,7 @@ export default function Journey() {
   return (
     <Section
       id="journey"
-      title="Innings"
+      title="Journey"
       intro={
         <p>
           Every company, client and late-night release added something to how I build. Some innings went big, some

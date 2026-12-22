@@ -23,7 +23,7 @@ export default function PostCard({ post, index, as: Heading = "h3", reveal = fal
       <Tape className="-top-3 left-6 -rotate-3" />
       <p className="label-sign text-red">{post.kicker ?? "Guide"}</p>
       <Heading className="mt-3 font-sign text-2xl leading-tight">
-        <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+        <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-yellow">
           {post.title}
         </Link>
       </Heading>

@@ -11,7 +11,8 @@
   <a href="https://amanxthink11.com">Website</a> ·
   <a href="https://github.com/amanxthink11">GitHub</a> ·
   <a href="https://quickqr.amanxthink11.com">QuickQR</a> ·
-  <a href="https://billzo.cloud">Billzo</a>
+  <a href="https://replymonk.in">Reply Monk</a> ·
+  <a href="https://indbillbook.inddev.in">IND BillBook</a>
 </p>
 
 <p align="center">
@@ -39,16 +40,20 @@ Featured Projects
       <h3><a href="https://github.com/amanxthink11/billzo">🧾 Billzo</a></h3>
       <p>Offline-first billing and business management for invoices, purchases, expenses, inventory, accounting, GST reporting, and local backup/restore.</p>
       <p><strong>Stack:</strong> Flutter · Dart · SQLite · Riverpod</p>
-      <p><a href="https://billzo.cloud">Website ↗</a></p>
+      <p><a href="https://github.com/amanxthink11/billzo/releases">Download ↗</a></p>
     </td>
   </tr>
 </table>
 
 More Projects
-- 📊 IND Analytics — privacy-focused website analytics.
-- 🏏 StumpTalk — cricket scores, match insights, and tournament coverage.
-- 🎨 Publicity Poster — marketing content and business branding tools.
-- 🧑‍💻 Portfolio — personal website and engineering showcase.
+- 💬 [Reply Monk](https://replymonk.in) — automatic replies on WhatsApp and five more apps, for Android.
+- 🧾 [IND BillBook](https://indbillbook.inddev.in) — offline invoices, stock, and customer dues on Android.
+- 🖨️ [PrintMonk](https://github.com/amanxthink11/qr-print) — open-source QR-code print counter for print shops.
+- 🎨 [Publicity Poster](https://publicityposter.com) — posters for festivals, businesses, and campaigns.
+- 📈 [ChatGrow](https://chatgrow.in) — WhatsApp CRM for teams.
+- 🔗 [WALink](https://walink.in) — WhatsApp links, QR codes, and click analytics.
+- 🏏 [StumpTalk](https://play.google.com/store/apps/details?id=com.stumptalk) — live cricket scores.
+- 🧑‍💻 [Portfolio](https://www.amanxthink11.com) — everything that's live, plus guides for small shops.
 Project status and feature availability can change; check each repository for the latest details.
 
 GitHub Analytics

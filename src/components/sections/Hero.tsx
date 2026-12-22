@@ -5,7 +5,7 @@ import Signature from "@/components/Signature";
 import SocialIcon from "@/components/ui/SocialIcon";
 import Tape from "@/components/ui/Tape";
 import TapeMarquee from "@/components/ui/TapeMarquee";
-import { PROFILE, SOCIALS, STATS, TAPE_WORDS, TOOLKIT, type Neon } from "@/data/site-data";
+import { PROFILE, SOCIALS, STATS, TAPE_WORDS, TEST_COUNT, TOOLKIT, type Neon } from "@/data/site-data";
 
 const NEON_TEXT: Record<Neon, string> = {
   red: "text-red",
@@ -81,8 +81,9 @@ export default function Hero() {
         </span>
         <span className={`${sticker} top-24 right-[4%] hidden rotate-6 rounded-full bg-cyan xl:block`}>Since 2020</span>
         <CricketBall className="pointer-events-none absolute top-[46%] -right-16 hidden size-40 drop-shadow-[0_0_40px_rgb(255_59_36/0.45)] lg:block" />
+        {/* Close to the edge, so it never covers the name on the polaroid's caption. */}
         <span
-          className={`${sticker} top-[62%] right-20 hidden size-14 rotate-12 place-items-center rounded-full bg-pink p-0 lg:grid`}
+          className={`${sticker} top-[62%] right-3 hidden size-14 rotate-12 place-items-center rounded-full bg-pink p-0 lg:grid`}
         >
           UPI
         </span>
@@ -97,17 +98,23 @@ export default function Hero() {
                 {/* Thick, marker-weight strokes so the name reads as bold as a signed tag. */}
                 <Signature thickness={5} duration={3} className="h-full w-auto max-w-full text-tray" />
               </div>
-              <span className={`${sticker} -top-4 -right-4 rotate-6 bg-yellow`}>579 tests</span>
+              <span className={`${sticker} -top-4 -right-4 rotate-6 bg-yellow`}>{TEST_COUNT} tests</span>
             </div>
 
-            <h1 className="mt-8 font-sign text-[clamp(1.6rem,3.2vw,2.4rem)] leading-[1.05] text-chalk">
-              <span className="sr-only">{PROFILE.name}, </span>
-              Founder <span className="text-lamp">&amp;</span> product builder
+            {/* The name in plain type: the signature is art, so the name has to read without it. */}
+            <h1 className="mt-8 font-sign text-chalk">
+              <span className="block text-[clamp(2.25rem,4.6vw,3.25rem)] leading-[0.95]">
+                {PROFILE.name}
+                <span className="sr-only">,</span>
+              </span>{" "}
+              <span className="mt-2 block text-[clamp(1.6rem,3.2vw,2.4rem)] leading-[1.05]">
+                Founder <span className="text-lamp">&amp;</span> product builder
+              </span>
             </h1>
             <p className="mt-2 label-sign text-cyan">SaaS · Offline-first · UPI &amp; GST · Open source</p>
             <p className="mt-4 max-w-xl leading-relaxed text-fog">
-              I build practical software for the shops, cafes and clinics around me. Founder of IND Tech Mark in Patna,
-              Bihar, since 2021, after starting Think11 in 2020. Now shipping QuickQR and Billzo in the open.
+              I build practical software for the shops, cafes and clinics around me. Co-founder and CEO of IND Tech Mark in
+              Patna, Bihar, after starting Think11 in 2020. Now shipping Reply Monk, IND BillBook and QuickQR.
             </p>
 
             <div className="relative mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">

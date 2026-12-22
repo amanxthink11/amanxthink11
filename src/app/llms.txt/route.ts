@@ -14,7 +14,7 @@ function buildLlmsTxt() {
     "",
     "## Products",
     "",
-    ...FEATURED_PROJECTS.map((p) => `- [${p.name}](${SITE_URL}/work/${p.slug}): ${p.summary} Source: ${p.sourceUrl}`),
+    ...FEATURED_PROJECTS.map((p) => `- [${p.name}](${SITE_URL}/work/${p.slug}): ${p.summary} ${p.sourceUrl ? `Source: ${p.sourceUrl}` : `Website: ${p.websiteUrl ?? p.primaryLink.url}`}`),
     "",
     "## Blog",
     "",

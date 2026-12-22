@@ -8,7 +8,7 @@ const VCARD = [
   "N:Singh;Aman;;;",
   `FN:${PROFILE.name}`,
   "ORG:IND Tech Mark",
-  "TITLE:Founder",
+  "TITLE:Co-founder & CEO",
   `EMAIL;TYPE=INTERNET:${PROFILE.email}`,
   `URL:${SITE_URL}`,
   "ADR;TYPE=WORK:;;;Patna;Bihar;;India",

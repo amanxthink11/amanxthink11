@@ -8,7 +8,7 @@ export default function Principles() {
   return (
     <Section
       id="principles"
-      title="House rules"
+      title="Principles"
       intro={<p>Five things I learned the hard way, pinned where I can see them.</p>}
     >
       <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">

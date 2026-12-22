@@ -1,48 +1,36 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import sharp from "sharp";
 import { PROFILE } from "@/data/site-data";
 import { logoDataUrl } from "@/lib/logo-svg";
-import { moduleStyle, portraitCells } from "@/lib/qr-portrait";
 
-export const alt = `${PROFILE.name} — founder and software engineer from Patna, India`;
+export const alt = `${PROFILE.name}, founder and software engineer from Patna, India`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#f1efea";
-const PAPER = "#0a0a0b";
+// Street-sticker palette from globals.css.
+const NIGHT = "#0b0d12";
+const TRAY = "#07080b";
+const CHALK = "#eceef3";
+const FOG = "#b9bfcc";
+const PAPER = "#f4f1ea";
+const YELLOW = "#e9ff2e";
+const PINK = "#ff3d8b";
+const CYAN = "#22d3ff";
 
-/** Renders the same QR-module portrait as the hero canvas, as a square PNG data URL. */
-async function portraitDataUrl(pixels: number) {
-  const grid = 64;
-  const { data } = await sharp(join(process.cwd(), "public", PROFILE.avatar))
-    .resize(grid, grid)
-    .toColourspace("b-w")
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+const PRODUCTS = [
+  { name: "Reply Monk", color: YELLOW, tilt: "-2deg" },
+  { name: "IND BillBook", color: CYAN, tilt: "1.5deg" },
+  { name: "QuickQR", color: PINK, tilt: "-1deg" },
+];
 
-  const cell = pixels / grid;
-  const rects = portraitCells((x, y) => data[y * grid + x] / 255, grid)
-    .map(({ x, y, brightness }) => {
-      const { alpha, fill } = moduleStyle(brightness);
-      const side = cell * fill;
-      const inset = (cell - side) / 2;
-      return `<rect x="${(x * cell + inset).toFixed(1)}" y="${(y * cell + inset).toFixed(1)}" width="${side.toFixed(1)}" height="${side.toFixed(1)}" fill="${INK}" fill-opacity="${alpha.toFixed(2)}"/>`;
-    })
-    .join("");
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pixels}" height="${pixels}">${rects}</svg>`;
-  const png = await sharp(Buffer.from(svg)).png().toBuffer();
-  return `data:image/png;base64,${png.toString("base64")}`;
-}
-
+/** The site's share card: name and role on the left, the taped polaroid from the hero on the right. */
 export default async function OpenGraphImage() {
-  const font = (file: string) => readFile(join(process.cwd(), "assets/fonts", file));
-  const [sans, serifItalic, portrait] = await Promise.all([
-    font("Geist-Regular.ttf"),
-    font("InstrumentSerif-Italic.ttf"),
-    portraitDataUrl(size.height),
+  const asset = (...path: string[]) => readFile(join(process.cwd(), ...path));
+  const [bungee, geist, photo] = await Promise.all([
+    asset("assets/fonts", "Bungee-Regular.ttf"),
+    asset("assets/fonts", "Geist-Regular.ttf"),
+    asset("public", PROFILE.avatar),
   ]);
 
   return new ImageResponse(
@@ -50,63 +38,55 @@ export default async function OpenGraphImage() {
       <div
         style={{
           display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
           width: "100%",
           height: "100%",
-          background: PAPER,
-          color: INK,
-          position: "relative",
+          padding: "0 72px",
+          background: NIGHT,
+          backgroundImage: "radial-gradient(ellipse at 20% -10%, rgba(255,61,139,0.25), transparent 60%)",
+          color: CHALK,
           fontFamily: "Geist",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
-        <img src={portrait} width={size.height} height={size.height} alt="" style={{ position: "absolute", top: 24, right: 24 }} />
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: `linear-gradient(90deg, ${PAPER} 38%, rgba(10,10,11,0.6) 62%, rgba(10,10,11,0) 80%)`,
-          }}
-        />
-        <div
-          style={{
-            position: "relative",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            padding: "56px 64px",
-            width: "100%",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 56, fontSize: 22 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
-            <img src={logoDataUrl({ size: 96, padding: 0 })} width={96} height={96} alt="" style={{ marginTop: -26 }} />
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ color: "#7c7a75" }}>Currently:</span>
-              <span>{PROFILE.role}</span>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ color: "#7c7a75" }}>Based in:</span>
-              <span>Patna, India</span>
-            </div>
+        <div style={{ display: "flex", flexDirection: "column", width: 660 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
+          <img src={logoDataUrl({ size: 72, padding: 0 })} width={72} height={72} alt="" />
+          <div style={{ display: "flex", marginTop: 16, fontFamily: "Bungee", fontSize: 80, lineHeight: 1 }}>{PROFILE.name}</div>
+          <div style={{ display: "flex", marginTop: 20, fontSize: 30, color: FOG }}>{PROFILE.role}</div>
+          <div style={{ display: "flex", gap: 14, marginTop: 40 }}>
+            {PRODUCTS.map(({ name, color, tilt }) => (
+              <div
+                key={name}
+                style={{
+                  display: "flex",
+                  padding: "10px 16px",
+                  background: color,
+                  color: TRAY,
+                  borderRadius: 10,
+                  fontFamily: "Bungee",
+                  fontSize: 22,
+                  transform: `rotate(${tilt})`,
+                }}
+              >
+                {name}
+              </div>
+            ))}
           </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontFamily: "Instrument Serif", fontStyle: "italic", fontSize: 168, lineHeight: 0.9 }}>
-              {PROFILE.name}
-            </div>
-            <div style={{ fontSize: 30, marginTop: 24, maxWidth: 440, lineHeight: 1.3 }}>
-              I build practical software for Indian businesses.
-            </div>
-            <div style={{ display: "flex", marginTop: 28, fontSize: 28, color: "#ff5a3c" }}>www.amanxthink11.com</div>
-          </div>
+          <div style={{ display: "flex", marginTop: 44, fontSize: 28, color: YELLOW }}>amanxthink11.com</div>
+        </div>
+
+        <div style={{ display: "flex", padding: "16px 16px 64px", background: PAPER, transform: "rotate(3deg)" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
+          <img src={`data:image/jpeg;base64,${photo.toString("base64")}`} width={340} height={340} alt="" />
         </div>
       </div>
     ),
     {
       ...size,
-      // Small text uses a sans whose "1" has a flag; in Instrument Serif "amanxthink11" reads as "amanxthinkll".
       fonts: [
-        { name: "Geist", data: sans, style: "normal", weight: 400 },
-        { name: "Instrument Serif", data: serifItalic, style: "italic", weight: 400 },
+        { name: "Bungee", data: bungee, style: "normal", weight: 400 },
+        { name: "Geist", data: geist, style: "normal", weight: 400 },
       ],
     },
   );
