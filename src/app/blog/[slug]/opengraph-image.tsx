@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getAllPosts, getPost } from "@/lib/blog";
-import { logoDataUrl } from "@/lib/logo-svg";
+import { symbolDataUrl } from "@/lib/symbol";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -26,7 +26,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const kicker = post?.kicker ?? "Guide";
 
   const font = (file: string) => readFile(join(process.cwd(), "assets/fonts", file));
-  const [bungee, geist] = await Promise.all([font("Bungee-Regular.ttf"), font("Geist-Regular.ttf")]);
+  const [bungee, geist, symbol] = await Promise.all([font("Bungee-Regular.ttf"), font("Geist-Regular.ttf"), symbolDataUrl()]);
 
   return new ImageResponse(
     (
@@ -66,7 +66,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
         <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 28, color: FOG }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
-          <img src={logoDataUrl({ size: 64, padding: 0 })} width={64} height={64} alt="" />
+          <img src={symbol} width={64} height={64} alt="" />
           <span style={{ color: CHALK }}>Aman Singh</span>
           <span style={{ color: PINK }}>·</span>
           <span>amanxthink11.com/blog</span>

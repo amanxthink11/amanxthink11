@@ -1,7 +1,7 @@
+import Image from "next/image";
 import { ArrowUp } from "lucide-react";
 import LocalClock from "@/components/LocalClock";
 import ExternalLink from "@/components/ui/ExternalLink";
-import LogoMark from "@/components/ui/LogoMark";
 import { CONTACT_LINKS, MOTTO, NAV_LINKS, PROFILE } from "@/data/site-data";
 
 export default function SiteFooter() {
@@ -10,10 +10,7 @@ export default function SiteFooter() {
       <div aria-hidden="true" className="h-3 bg-hazard" />
       <div className="container-page grid grid-cols-1 gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="flex items-center gap-4">
-            <LogoMark className="h-12 w-auto" />
-            <span className="font-tag text-5xl text-yellow [text-shadow:3px_3px_0_var(--pink)]">Aman</span>
-          </div>
+          <Image src="/logo.svg" alt={PROFILE.name} width={2252} height={512} className="h-14 w-auto" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-fog">{MOTTO}</p>
           <p className="mt-4 text-sm text-fog-2">
             Patna, India <LocalClock />

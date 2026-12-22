@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     types: { "text/plain": "/llms.txt", "application/rss+xml": "/blog/rss.xml" },
   },
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
-  // Icons come from app/icon.tsx and app/apple-icon.tsx, generated from the LogoMark paths.
+  // Icons come from favicon.ico, icon.svg and apple-icon.png in app/; app/manifest.ts lists the larger ones.
   openGraph: {
     title,
     description: PROFILE.description,

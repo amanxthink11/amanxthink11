@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import LogoMark from "@/components/ui/LogoMark";
+import HeaderLogo from "@/components/ui/HeaderLogo";
 import { PROFILE } from "@/data/site-data";
 
 /** The slim top bar on pages below the home page: logo home, plus one way back up. */
@@ -8,9 +8,8 @@ export default function SubpageHeader({ backHref, backLabel }: { backHref: strin
   return (
     <header id="top" className="border-b border-line bg-night/85">
       <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between gap-6">
-        <Link href="/" aria-label={`${PROFILE.name}, home`} className="flex items-center gap-3">
-          <LogoMark className="h-7 w-auto" />
-          <span className="font-tag text-xl text-yellow">Aman</span>
+        <Link href="/" aria-label={`${PROFILE.name}, home`} className="shrink-0">
+          <HeaderLogo />
         </Link>
         <Link
           href={backHref}

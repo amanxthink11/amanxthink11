@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { PROFILE } from "@/data/site-data";
-import { logoDataUrl } from "@/lib/logo-svg";
+import { symbolDataUrl } from "@/lib/symbol";
 
 export const alt = `${PROFILE.name}, founder and software engineer from Patna, India`;
 export const size = { width: 1200, height: 630 };
@@ -27,10 +27,11 @@ const PRODUCTS = [
 /** The site's share card: name and role on the left, the taped polaroid from the hero on the right. */
 export default async function OpenGraphImage() {
   const asset = (...path: string[]) => readFile(join(process.cwd(), ...path));
-  const [bungee, geist, photo] = await Promise.all([
+  const [bungee, geist, photo, symbol] = await Promise.all([
     asset("assets/fonts", "Bungee-Regular.ttf"),
     asset("assets/fonts", "Geist-Regular.ttf"),
     asset("public", PROFILE.avatar),
+    symbolDataUrl(),
   ]);
 
   return new ImageResponse(
@@ -51,7 +52,7 @@ export default async function OpenGraphImage() {
       >
         <div style={{ display: "flex", flexDirection: "column", width: 660 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
-          <img src={logoDataUrl({ size: 72, padding: 0 })} width={72} height={72} alt="" />
+          <img src={symbol} width={72} height={72} alt="" />
           <div style={{ display: "flex", marginTop: 16, fontFamily: "Bungee", fontSize: 80, lineHeight: 1 }}>{PROFILE.name}</div>
           <div style={{ display: "flex", marginTop: 20, fontSize: 30, color: FOG }}>{PROFILE.role}</div>
           <div style={{ display: "flex", gap: 14, marginTop: 40 }}>

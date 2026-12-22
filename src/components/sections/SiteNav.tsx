@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Mail, Menu, X } from "lucide-react";
-import LogoMark from "@/components/ui/LogoMark";
+import HeaderLogo from "@/components/ui/HeaderLogo";
 import { NAV_LINKS, PROFILE } from "@/data/site-data";
 
 export default function SiteNav() {
@@ -65,9 +65,8 @@ export default function SiteNav() {
         Skip to content
       </a>
       <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between gap-6">
-        <a href="#top" aria-label={`${PROFILE.name}, back to top`} className="flex items-center gap-3">
-          <LogoMark className="h-7 w-auto" />
-          <span className="font-tag text-xl text-yellow">Aman</span>
+        <a href="#top" aria-label={`${PROFILE.name}, back to top`} className="shrink-0">
+          <HeaderLogo />
         </a>
 
         <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
